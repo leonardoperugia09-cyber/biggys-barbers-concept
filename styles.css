@@ -277,3 +277,14 @@ body.home .hero{height:100svh;min-height:0}
   .vhero p{font-size:18px}
 }
 @media (max-width:760px){.vhero p{max-width:none}}
+/* ===== desktop fit: size the name by width AND height so it never overflows short laptop screens ===== */
+@media (min-width:761px){
+  .hero{--fs:min(16vw, calc((100svh - 290px) / 2.2), 260px)}
+  .hero .l{font-size:var(--fs)}
+  .hero .l1{padding-top:40px}
+  .hero .mid{top:calc(40px + var(--fs) * 1.06 + max(16px, (100svh - 80px - var(--fs) * 2.12 - 190px) / 2))}
+  /* work page: shorter video hero so the strip of cuts shows on the first screen */
+  .vhero{min-height:46svh;margin-bottom:40px}
+  .vhero h1{font-size:min(11vw, 16svh, 176px)}
+  .gallery.page .strip figure{flex-basis:min(20vw, 24svh)}
+}
