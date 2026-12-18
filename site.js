@@ -22,3 +22,8 @@ form.addEventListener('change',upd);upd();
 form.addEventListener('submit',e=>{e.preventDefault();location.href='https://wa.me/447593022515?text='+encodeURIComponent(txt.value)});
 
 }
+// background loops: load and play only while on screen, never for reduced motion
+(()=>{const vids=[...document.querySelectorAll('.vhero-video')];if(!vids.length)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){vids.forEach(v=>v.pause());return}
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&getComputedStyle(v).display!=='none'){if(v.preload==='none')v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.1});
+vids.forEach(v=>vio.observe(v));})();
